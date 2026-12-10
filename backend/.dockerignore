@@ -1,0 +1,8 @@
+# Enviroments
+.env
+
+# Github
+.git
+
+# Markdown
+*.md
