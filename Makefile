@@ -1,3 +1,6 @@
+include .env
+export
+
 .PHONY: backend-fmt, backend-vet, backend-build, backend-run
 
 backend-fmt:
