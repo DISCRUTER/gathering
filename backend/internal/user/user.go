@@ -5,10 +5,11 @@ import "time"
 
 // Role
 type Role string
+
 const (
 	roleAdmin Role = "admin"
-	roleUser Role = "user"
-	roleHost Role = "role"
+	roleUser  Role = "user"
+	roleHost  Role = "role"
 )
 
 // Status
