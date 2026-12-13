@@ -1,12 +1,12 @@
 -- +goose Up
 CREATE TABLE IF NOT EXISTS users (
-  id UUID PRIMARY KEY DEFAULT uuidv7(),
-  name TEXT NOT NULL,
-  email TEXT UNIQUE NOT NULL,
-  password VARCHAR(255) NOT NULL,
-  role VARCHAR(20) NOT NULL CONSTRAINT user_role CHECK (role IN ('admin', 'user', 'host')),
-  updated_on TIMESTAMPTZ DEFAULT now(),
-  created_on TIMESTAMPTZ DEFAULT now()
+  user_id uuid PRIMARY KEY DEFAULT uuidv7(),
+  name text NOT NULL,
+  email text UNIQUE NOT NULL,
+  password varchar(255) NOT NULL,
+  role varchar(20) NOT NULL CONSTRAINT user_role CHECK (role IN ('admin', 'user', 'host')),
+  updated_on timestamptz DEFAULT now(),
+  created_on timestamptz DEFAULT now()
 );
 
 -- +goose Down
