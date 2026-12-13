@@ -2,7 +2,7 @@ name: gathering
 
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:18-alpine
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-gathering}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gathering}
@@ -10,10 +10,10 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - gatheringdata:/var/lib/postgresql/data
+      - gatheringdata:/var/lib/postgresql
     healthcheck:
-      test: ["CMD_SHELL", "pg_isready -U gathering -d gathering"]
-      intreval: 5s
+      test: ["CMD-SHELL", "pg_isready -U gathering -d gathering"]
+      interval: 5s
       timeout: 5s
       retries: 10
 
