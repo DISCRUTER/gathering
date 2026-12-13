@@ -3,66 +3,59 @@ package user
 
 import "time"
 
-// Enums
-
-type RoleType int
-
+// Role
+type Role string
 const (
-	ADMIN RoleType = iota
-	USER
-	HOST
+	roleAdmin Role = "admin"
+	roleUser Role = "user"
+	roleHost Role = "role"
 )
 
-type StripeOnboardingStatus int
+// Status
+type stripeOnboardingStatus string
 
 const (
-	StripeOnboardingStatusPending StripeOnboardingStatus = iota
-	StripeOnboardingStatusCompleted
+	stripeOnboardingStatusPending   stripeOnboardingStatus = "pending"
+	stripeOnboardingStatusCompleted stripeOnboardingStatus = "completed"
 )
 
-type ApprovalStatus int
+type approvalStatus string
 
 const (
-	ApprovalStatusPending ApprovalStatus = iota
-	ApprovalStatusCompleted
-	ApprovalStatusRejected
+	approvalStatusPending   approvalStatus = "pending"
+	approvalStatusCompleted approvalStatus = "completed"
+	approvalStatusRejected  approvalStatus = "rejected"
 )
 
 // Structs
-
-type Role struct {
-	ID          string
-	Name        RoleType
-	Description string
-}
-
 type User struct {
 	ID        string
 	Name      string
 	Email     string
 	Password  string
 	Role      Role
+	UpdatedOn time.Time
 	CreatedOn time.Time
 }
 
 type Host struct {
 	User
-	Contact                string
+	ContactEmail           string
 	StripeAccountID        string
-	StripeOnboardingStatus StripeOnboardingStatus
-	ApprovalStatus         ApprovalStatus
-	ReviewedOn             time.Time
-	CreatedOn              time.Time
+	StripeOnboardingStatus stripeOnboardingStatus
+	ApprovalStatus         approvalStatus
+	ApprovedOn             time.Time
 }
 
 type CreateUser struct {
-	Name string
-	Email string
+	Name     string
+	Email    string
 	Password string
-	Role Role
+	Role     Role
 }
 
 type CreateHost struct {
-	CreateUser
-	Contact string
+	ContactEmail           string
+	StripeAccountID        string
+	StripeOnboardingStatus stripeOnboardingStatus
 }
