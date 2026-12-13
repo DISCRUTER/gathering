@@ -24,7 +24,7 @@ create-migration:
 migration-up:
 	@goose up
 
-migraton-down:
+migration-down:
 	@goose down
 
 
